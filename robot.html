@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Robot — Gearshift 3134G</title>
+  <meta name="description" content="Team 3134G Gearshift robot specs, drivetrain, intake, lift, and autonomous subsystems." />
+  <meta property="og:title"       content="The Robot — Gearshift 3134G" />
+  <meta property="og:description" content="Subsystem deep-dives, specs, and code patterns for VEX team 3134G Gearshift." />
+  <meta property="og:type"        content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="robot">
+
+  <nav>
+    <a href="index.html" class="nav-logo">3134<span>G</span></a>
+    <button class="nav-toggle" onclick="this.closest('nav').classList.toggle('open')" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="compete.html">Compete</a></li>
+      <li><a href="notebook.html">Notebook</a></li>
+      <li><a href="robot.html" class="active">Robot</a></li>
+      <li><a href="past-seasons.html">Past Seasons</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+      <div id="lang-selector"></div>
+    </div>
+  </nav>
+
+  <div class="color-strip">
+    <div class="strip-blk"></div><div class="strip-red-dk"></div><div class="strip-red"></div>
+    <div class="strip-rs"></div><div class="strip-silver"></div><div class="strip-chrome"></div>
+  </div>
+
+  <div class="page-header">
+    <h1>The <span>Robot</span></h1>
+    <p>Override 2026–27 — Drivetrain, intake, lift, and autonomous systems documented in full.</p>
+  </div>
+
+  <!-- ── ROBOT OVERVIEW ── -->
+  <div class="section">
+    <div class="section-label">Override 2026–27</div>
+    <h2 class="section-title">Robot <span>Overview</span></h2>
+    <div class="section-line"></div>
+
+    <div class="robot-hero">
+      <!-- CSS robot silhouette — assembles on scroll. Replace with <img src="robot.jpg"> when you have a photo -->
+      <div class="robot-img-placeholder robot-silhouette" style="background:rgba(204,0,0,0.03);border:1px solid rgba(204,0,0,0.12);">
+        <div class="rp-head">3134G</div>
+        <div class="rp-torso-row">
+          <div class="rp-arm rp-arm-l"></div>
+          <div>
+            <div class="rp-body"><span class="rp-body-gear">⚙️</span></div>
+            <div class="rp-intake"></div>
+          </div>
+          <div class="rp-arm rp-arm-r"></div>
+        </div>
+        <div class="rp-wheels-row">
+          <div class="rp-wheel"></div>
+          <div class="rp-wheel"></div>
+          <div class="rp-wheel"></div>
+          <div class="rp-wheel"></div>
+        </div>
+      </div>
+      <div class="robot-summary">
+        <h3>Gearshift Mk. I</h3>
+        <p>Our Override 2026–27 competition robot. Built for toggle-centric play with a reliable roller intake, 4-motor tank drivetrain, and an odometry-based autonomous routine targeting the AWP on every match.</p>
+        <div class="robot-specs-mini">
+          <span class="spec-chip"><strong>4</strong> Drive Motors</span>
+          <span class="spec-chip"><strong>2</strong> Intake Motors</span>
+          <span class="spec-chip"><strong>2</strong> Lift Motors</span>
+          <span class="spec-chip"><strong>55W</strong> Chassis Limit</span>
+          <span class="spec-chip"><strong>24"</strong> Max Extension</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="robot-tabs">
+      <div class="tab-btns">
+        <button class="tab-btn active" data-tab="tab-drivetrain">⚙️ Drivetrain</button>
+        <button class="tab-btn" data-tab="tab-intake">🔩 Intake</button>
+        <button class="tab-btn" data-tab="tab-lift">🏗️ Lift</button>
+        <button class="tab-btn" data-tab="tab-auton">🤖 Autonomous</button>
+        <button class="tab-btn" data-tab="tab-specs">📐 Full Specs</button>
+      </div>
+
+      <!-- DRIVETRAIN TAB -->
+      <div class="tab-panel active" id="tab-drivetrain">
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>Configuration</h3>
+            <p>4-motor tank drive. Two motors per side, chained together. 3.25-inch traction wheels for consistent grip across field tiles.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Power</h3>
+            <p>4 × V5 Smart Motors at 11W each = 44W total chassis power. Under the 55W limit, leaving headroom for pushing matches.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Gear Ratio</h3>
+            <p>36:60 external gear ratio (0.6×) for a balance of speed and torque. Tested against the 55W rule on full charge and coast-down scenarios.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📏</div>
+            <h3>Wheelbase</h3>
+            <p>12.5" wide × 14" long. Optimised for stable midfield positioning and consistent toggle-touch approach angles.</p>
+          </div>
+        </div>
+        <div class="code-block" style="margin-top:1.5rem;">// Drivetrain control — driver.cpp
+void driverControl() {
+  int fwd  = controller.Axis3.value();
+  int turn = controller.Axis1.value();
+  leftMotors.spin(fwd + turn);
+  rightMotors.spin(fwd - turn);
+}</div>
+      </div>
+
+      <!-- INTAKE TAB -->
+      <div class="tab-panel" id="tab-intake">
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">🔩</div>
+            <h3>Roller Intake</h3>
+            <p>Two counter-rotating rubber rollers driven by a single V5 motor through a 1:1 gear ratio. Picks up pins and cups reliably from any orientation.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>Intake Speed</h3>
+            <p>200 RPM intake roller speed. Fast enough to pull in objects at full drive speed without jamming.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Capacity</h3>
+            <p>Designed to hold one pin and one cup simultaneously per game rules. Internal channel routes objects directly to the scoring mechanism.</p>
+          </div>
+        </div>
+        <div class="code-block" style="margin-top:1.5rem;">// Intake toggle — driver.cpp
+if (controller.ButtonR1.pressing()) {
+  intake.spin(forward, 100, pct);
+} else if (controller.ButtonR2.pressing()) {
+  intake.spin(reverse, 100, pct);
+} else {
+  intake.stop(hold);
+}</div>
+      </div>
+
+      <!-- LIFT TAB -->
+      <div class="tab-panel" id="tab-lift">
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">🏗️</div>
+            <h3>Lift Type</h3>
+            <p>Single-stage linear lift for pin and cup scoring into the 9 goals. Uses a 4-bar linkage to maintain consistent goal-height approach angle.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Lift Power</h3>
+            <p>2 × V5 Smart Motors at 11W each. Rubber-band assisted to reduce motor load at scoring height.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📏</div>
+            <h3>Extension</h3>
+            <p>Maximum 23.5" vertical — within the 24" limit. Reaches all goal heights including the tall neutral goal.</p>
+          </div>
+        </div>
+        <div class="code-block" style="margin-top:1.5rem;">// Lift control — driver.cpp
+if (controller.ButtonL1.pressing()) {
+  lift.spin(forward, 80, pct);
+} else if (controller.ButtonL2.pressing()) {
+  lift.spin(reverse, 80, pct);
+} else {
+  lift.stop(hold);
+}</div>
+      </div>
+
+      <!-- AUTONOMOUS TAB -->
+      <div class="tab-panel" id="tab-auton">
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">🧭</div>
+            <h3>Odometry</h3>
+            <p>Encoder-based X/Y tracking with gyroscope heading correction. Absolute positioning for repeatable paths regardless of starting drift.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>AWP Routine</h3>
+            <p>Targets all three AWP conditions: 2 pins scored, loaders cleared, alliance toggle touched. Current lab success rate: 7/10.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔄</div>
+            <h3>Skills Auton</h3>
+            <p>60-second autonomous skills run. Full-field path planning using waypoint navigation with corner-correction at each goal.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎛️</div>
+            <h3>Auton Selector</h3>
+            <p>Brain screen selector lets drivers choose auton routine (AWP, Skills, Defensive, or None) before each match without re-downloading.</p>
+          </div>
+        </div>
+        <div class="code-block" style="margin-top:1.5rem;">// Auton selector — auton.cpp
+void selectAuton() {
+  // Display options on Brain screen
+  Brain.Screen.print("1: AWP  2: Skills  3: Def  4: None");
+  // Read button press and set routine flag
+  while (Brain.Screen.pressing()) {
+    int x = Brain.Screen.xPosition();
+    autonMode = (x < 240) ? 1 : (x < 480) ? 2 : (x < 720) ? 3 : 4;
+  }
+}</div>
+      </div>
+
+      <!-- FULL SPECS TAB -->
+      <div class="tab-panel" id="tab-specs">
+        <table class="spec-table">
+          <tr><td>Robot Name</td><td>Gearshift Mk. I</td></tr>
+          <tr><td>Season</td><td>Override 2026–27</td></tr>
+          <tr><td>Drive Config</td><td>4-motor tank, 3.25" traction</td></tr>
+          <tr><td>Drive Gear Ratio</td><td>36:60 (0.6×)</td></tr>
+          <tr><td>Intake Motors</td><td>2 × V5 Smart Motor, 200 RPM</td></tr>
+          <tr><td>Lift Motors</td><td>2 × V5 Smart Motor, rubber-band assist</td></tr>
+          <tr><td>Total Motors</td><td>8 (at chassis limit)</td></tr>
+          <tr><td>Max Extension</td><td>23.5" vertical</td></tr>
+          <tr><td>Chassis Power</td><td>44W (limit: 55W)</td></tr>
+          <tr><td>Controller</td><td>VEX V5 Brain + V5 Controller</td></tr>
+          <tr><td>Programming Language</td><td>C++ (VEXcode Pro V5)</td></tr>
+          <tr><td>Positioning System</td><td>Odometry (encoder + gyro)</td></tr>
+          <tr><td>Build Material</td><td>VEX aluminum / steel</td></tr>
+          <tr><td>Weight</td><td>~TBD lbs (fill in after weigh-in)</td></tr>
+          <tr><td>Wheelbase (W × L)</td><td>12.5" × 14"</td></tr>
+        </table>
+
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <!-- Replace # with real links -->
+          <a href="#" class="btn btn-red btn-sm">View on GitHub →</a>
+          <a href="#" class="btn btn-outline btn-sm">Download CAD →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CODE SNIPPETS ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">Software</div>
+    <h2 class="section-title">Key Code <span>Patterns</span></h2>
+    <div class="section-line"></div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🧭</div>
+        <h3>Odometry Module</h3>
+        <p>Tracks X, Y, and heading in real time. Fused encoder deltas with gyro heading for drift correction.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📐</div>
+        <h3>PID Controller</h3>
+        <p>Custom PID for drive straight, point turn, and lift position hold. Tuned separately for each subsystem.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗺️</div>
+        <h3>Path Planner</h3>
+        <p>Waypoint-based autonomous navigation. Builds a sequence of move + turn + action commands from a config array.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎛️</div>
+        <h3>Auton Selector</h3>
+        <p>Brain touchscreen selector — no re-download needed. Stores selection in a global variable read at auton start.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="color-strip">
+    <div class="strip-chrome"></div><div class="strip-silver"></div><div class="strip-rs"></div>
+    <div class="strip-red"></div><div class="strip-red-dk"></div><div class="strip-blk"></div>
+  </div>
+  <footer>
+    <p>Team <span>3134G</span> · Gearshift · VEX V5RC · Override 2026–27</p>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

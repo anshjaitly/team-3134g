@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achievements — Gearshift 3134G</title>
+  <meta name="description" content="Team 3134G Gearshift awards, tournament results, and skills scores." />
+  <meta property="og:title"       content="Achievements — Gearshift 3134G" />
+  <meta property="og:description" content="Awards, tournament results, and skills scores for VEX team 3134G Gearshift." />
+  <meta property="og:type"        content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="achievements">
+
+  <nav>
+    <a href="index.html" class="nav-logo">3134<span>G</span></a>
+    <button class="nav-toggle" onclick="this.closest('nav').classList.toggle('open')" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="achievements.html" class="active">Achievements</a></li>
+      <li><a href="compete.html">Compete</a></li>
+      <li><a href="notebook.html">Notebook</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="past-seasons.html">Past Seasons</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+      <div id="lang-selector"></div>
+    </div>
+  </nav>
+
+  <div class="color-strip">
+    <div class="strip-blk"></div><div class="strip-red-dk"></div><div class="strip-red"></div>
+    <div class="strip-rs"></div><div class="strip-silver"></div><div class="strip-chrome"></div>
+  </div>
+
+  <div class="page-header">
+    <h1>Achieve<span>ments</span></h1>
+    <p>Every tournament, every rank, every award — Override 2026–27 and beyond.</p>
+  </div>
+
+  <!-- ── SEASON HIGHLIGHTS ── -->
+  <div class="section">
+    <div class="section-label">Override 2026–27</div>
+    <h2 class="section-title">This <span>Season</span></h2>
+    <div class="section-line"></div>
+
+    <div class="achievement-row">
+      <!-- Add your top placements here. Example format: -->
+      <div class="achievement-block">
+        <div class="achievement-block-badge">🏆 Tournament</div>
+        <div class="achievement-block-rank">—</div>
+        <div class="achievement-block-name">First Event</div>
+        <div class="achievement-block-sub">Pending · Override 2026–27</div>
+      </div>
+      <div class="achievement-block">
+        <div class="achievement-block-badge">⚡ Skills</div>
+        <div class="achievement-block-rank">—</div>
+        <div class="achievement-block-name">Combined Skills</div>
+        <div class="achievement-block-sub">Auto + Driver</div>
+      </div>
+      <div class="achievement-block">
+        <div class="achievement-block-badge">🎖️ Award</div>
+        <div class="achievement-block-rank">—</div>
+        <div class="achievement-block-name">First Award</div>
+        <div class="achievement-block-sub">Pending</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── AWARDS TABLE ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">Honors</div>
+    <h2 class="section-title">Awards <span>Won</span></h2>
+    <div class="section-line"></div>
+
+    <div class="match-table-wrap">
+      <table class="achievements-table">
+        <thead>
+          <tr>
+            <th>Award</th>
+            <th>Event</th>
+            <th>Location</th>
+            <th>Season</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Add awards here. Example row:
+          <tr>
+            <td><span class="award-icon">🏆</span> <strong>Excellence Award</strong></td>
+            <td>Your Tournament Name</td>
+            <td>City, State</td>
+            <td><span class="season-tag">Override 2026–27</span></td>
+            <td>Month DD, YYYY</td>
+          </tr>
+          -->
+          <tr>
+            <td colspan="5" style="text-align:center;color:var(--text-muted);padding:2rem;">
+              No awards recorded yet — add your first award above once you compete.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── TOURNAMENT RESULTS TABLE ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">Competition Record</div>
+    <h2 class="section-title">Tournament <span>Results</span></h2>
+    <div class="section-line"></div>
+
+    <div class="match-table-wrap">
+      <table class="achievements-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Location</th>
+            <th>Rank</th>
+            <th>Record</th>
+            <th>Skills</th>
+            <th>Season</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Add tournament results here. Example row:
+          <tr>
+            <td><strong>Tournament Name</strong></td>
+            <td>City, State</td>
+            <td>#1</td>
+            <td>8W–0L–0T</td>
+            <td>120 combined</td>
+            <td><span class="season-tag">Override 2026–27</span></td>
+          </tr>
+          -->
+          <tr>
+            <td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem;">
+              No results yet — check back after your first event.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── SKILLS BESTS ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">Skills Standings</div>
+    <h2 class="section-title">Best <span>Skills Scores</span></h2>
+    <div class="section-line"></div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Autonomous Skills</h3>
+        <p style="font-size:2rem;font-weight:900;color:var(--chrome);margin:0.5rem 0;">—</p>
+        <p>Best autonomous skills run score this season.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🕹️</div>
+        <h3>Driver Skills</h3>
+        <p style="font-size:2rem;font-weight:900;color:var(--chrome);margin:0.5rem 0;">—</p>
+        <p>Best driver skills run score this season.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Combined Skills</h3>
+        <p style="font-size:2rem;font-weight:900;color:var(--chrome);margin:0.5rem 0;">—</p>
+        <p>Highest combined autonomous + driver score.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="color-strip">
+    <div class="strip-chrome"></div><div class="strip-silver"></div><div class="strip-rs"></div>
+    <div class="strip-red"></div><div class="strip-red-dk"></div><div class="strip-blk"></div>
+  </div>
+  <footer>
+    <p>Team <span>3134G</span> · Gearshift · VEX V5RC · Override 2026–27</p>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

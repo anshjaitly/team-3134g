@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notebook — Gearshift 3134G</title>
+  <meta name="description" content="Team 3134G Gearshift engineering notebook — design decisions, build logs, and reflections." />
+  <meta property="og:title"       content="Notebook — Gearshift 3134G" />
+  <meta property="og:description" content="Engineering notebook entries for VEX team 3134G Gearshift, Override 2026–27." />
+  <meta property="og:type"        content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="notebook">
+
+  <nav>
+    <a href="index.html" class="nav-logo">3134<span>G</span></a>
+    <button class="nav-toggle" onclick="this.closest('nav').classList.toggle('open')" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="compete.html">Compete</a></li>
+      <li><a href="notebook.html" class="active">Notebook</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="past-seasons.html">Past Seasons</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+      <div id="lang-selector"></div>
+    </div>
+  </nav>
+
+  <div class="color-strip">
+    <div class="strip-blk"></div><div class="strip-red-dk"></div><div class="strip-red"></div>
+    <div class="strip-rs"></div><div class="strip-silver"></div><div class="strip-chrome"></div>
+  </div>
+
+  <div class="page-header">
+    <h1>Engineering <span>Notebook</span></h1>
+    <p>How we think through the robot — game analysis, design decisions, test data, and reflections.</p>
+  </div>
+
+  <!-- ── FULL NOTEBOOK DOWNLOAD ── -->
+  <div class="section">
+    <div class="section-label">Full Document</div>
+    <h2 class="section-title">Download the <span>Notebook</span></h2>
+    <div class="section-line"></div>
+
+    <div class="card" style="max-width:500px;">
+      <div class="card-icon">📄</div>
+      <h3>Engineering Notebook — Override 2026–27</h3>
+      <p style="margin-bottom:1.25rem;">The complete engineering notebook as submitted to judges. Updated after each major design iteration.</p>
+      <!-- Replace # with your actual PDF path or Google Drive link -->
+      <a href="#" class="btn btn-red btn-sm">Download PDF →</a>
+    </div>
+  </div>
+
+  <!-- ── NOTEBOOK ENTRIES ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">Log</div>
+    <h2 class="section-title">Design <span>Entries</span></h2>
+    <div class="section-line"></div>
+
+    <!-- Table of Contents (JS-generated) -->
+    <div class="nb-toc">
+      <div class="nb-toc-label">Contents</div>
+      <ul class="nb-toc-list" id="nb-toc-list"></ul>
+    </div>
+
+    <!-- Search bar -->
+    <div class="nb-search-bar">
+      <input class="nb-search-input" type="search" placeholder="🔍 Search entries by title, content, or tag…" autocomplete="off" />
+      <button class="nb-search-clear">Clear</button>
+      <span class="nb-search-count"></span>
+    </div>
+    <div class="nb-no-results">No entries match your search.</div>
+
+    <div class="notebook-timeline">
+
+      <!-- Entry 1 -->
+      <div class="timeline-entry">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Override 2026–27 · Week 1</div>
+        <div class="timeline-title">Game Analysis — Override 2026–27</div>
+        <div class="timeline-body">
+          Initial breakdown of the Override game. Identified key scoring mechanisms: pin placement, toggle control, midfield positioning, and the autonomous win point. Prioritised toggle control as the highest-leverage mechanic — a single toggle flip can swing 10 pts per pin in an entire quadrant.
+          <br><br>
+          Key strategic question: do we build for toggle-centric play (consistent 10-pt pins) or for volume pin scoring with fast cycle time? First prototyping sprint will answer this.
+        </div>
+        <div class="timeline-tags">
+          <span class="notebook-tag">Game Analysis</span>
+          <span class="notebook-tag">Strategy</span>
+          <span class="notebook-tag">Override</span>
+        </div>
+      </div>
+
+      <!-- Entry 2 -->
+      <div class="timeline-entry">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Override 2026–27 · Week 2</div>
+        <div class="timeline-title">Drivetrain Selection</div>
+        <div class="timeline-body">
+          Evaluated tank, X-drive, and holonomic configurations. Override's field layout favours straight-line speed and tight turning for toggle manipulation. Decided on a 4-motor tank drive with 3.25-inch traction wheels — balances the 55W power constraint with enough torque for pushing and midfield positioning.
+          <br><br>
+          Gear ratio decision pending friction and load testing from the test bed.
+        </div>
+        <div class="timeline-tags">
+          <span class="notebook-tag">Drivetrain</span>
+          <span class="notebook-tag">Design Decision</span>
+          <span class="notebook-tag">Motors</span>
+        </div>
+      </div>
+
+      <!-- Entry 3 -->
+      <div class="timeline-entry">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Override 2026–27 · Week 3</div>
+        <div class="timeline-title">Intake &amp; Scoring Mechanism Prototype</div>
+        <div class="timeline-body">
+          Built two prototypes: a roller intake and a passive funnel. Roller intake picks up pins and cups reliably but adds motor count. Passive funnel is lighter but requires precise robot positioning.
+          <br><br>
+          Decision: roller intake wins on reliability. Will allocate 2 motors (11W each) leaving 2 motors for the lift/scoring arm. Running friction tests next session.
+        </div>
+        <div class="timeline-tags">
+          <span class="notebook-tag">Intake</span>
+          <span class="notebook-tag">Prototype</span>
+          <span class="notebook-tag">Iteration</span>
+        </div>
+      </div>
+
+      <!-- Entry 4 -->
+      <div class="timeline-entry">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Override 2026–27 · Week 5</div>
+        <div class="timeline-title">Autonomous Routine — AWP Attempt</div>
+        <div class="timeline-body">
+          Programmed the AWP (Autonomous Win Point) routine in VEXcode Pro. Three conditions: score 2 pins in goals, clear alliance loaders, touch alliance toggle. Using odometry for reliable positioning — encoder ticks + gyro heading.
+          <br><br>
+          Current success rate in testing: 7/10. Failure mode is loader clearance timing. Will add a sensor check before the toggle-touch step.
+        </div>
+        <div class="timeline-tags">
+          <span class="notebook-tag">Autonomous</span>
+          <span class="notebook-tag">AWP</span>
+          <span class="notebook-tag">Odometry</span>
+          <span class="notebook-tag">Programming</span>
+        </div>
+      </div>
+
+      <!-- Entry 5 -->
+      <div class="timeline-entry">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Override 2026–27 · After Tournament 1</div>
+        <div class="timeline-title">Post-Competition Reflection</div>
+        <div class="timeline-body">
+          Add your reflections here after your first tournament. What worked? What failed under match conditions? What will you iterate on before the next event?
+        </div>
+        <div class="timeline-tags">
+          <span class="notebook-tag">Reflection</span>
+          <span class="notebook-tag">Iteration</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── DESIGN DECISIONS ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">Decision Log</div>
+    <h2 class="section-title">Key Design <span>Decisions</span></h2>
+    <div class="section-line"></div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Drivetrain</h3>
+        <p>4-motor tank, 3.25" traction wheels — prioritises torque and reliability within the 55W chassis limit.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔩</div>
+        <h3>Intake</h3>
+        <p>Roller intake with 2 motors — consistent pin and cup pickup over passive alternatives.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Autonomous</h3>
+        <p>Odometry-based positioning (encoder + gyro) for repeatable AWP execution across different field setups.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📐</div>
+        <h3>Build System</h3>
+        <p>Modular subsystems with standardised spacing — allows rapid swaps between tournaments.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="color-strip">
+    <div class="strip-chrome"></div><div class="strip-silver"></div><div class="strip-rs"></div>
+    <div class="strip-red"></div><div class="strip-red-dk"></div><div class="strip-blk"></div>
+  </div>
+  <footer>
+    <p>Team <span>3134G</span> · Gearshift · VEX V5RC · Override 2026–27</p>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

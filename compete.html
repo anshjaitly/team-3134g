@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compete — Gearshift 3134G</title>
+  <meta name="description" content="Team 3134G Gearshift season record, skills chart, and full event history." />
+  <meta property="og:title"       content="Compete — Gearshift 3134G" />
+  <meta property="og:description" content="Season W/L record, skills scores, and event history for VEX team 3134G Gearshift." />
+  <meta property="og:type"        content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="compete">
+
+  <nav>
+    <a href="index.html" class="nav-logo">3134<span>G</span></a>
+    <button class="nav-toggle" onclick="this.closest('nav').classList.toggle('open')" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="compete.html" class="active">Compete</a></li>
+      <li><a href="notebook.html">Notebook</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="past-seasons.html">Past Seasons</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+      <div id="lang-selector"></div>
+    </div>
+  </nav>
+
+  <div class="color-strip">
+    <div class="strip-blk"></div><div class="strip-red-dk"></div><div class="strip-red"></div>
+    <div class="strip-rs"></div><div class="strip-silver"></div><div class="strip-chrome"></div>
+  </div>
+
+  <div class="page-header">
+    <h1>Com<span>pete</span></h1>
+    <p>Override 2026–27 — Live tournament results, match records, and skills scores.</p>
+  </div>
+
+  <!-- ── SEASON RECORD ── -->
+  <div class="section">
+    <h2 class="section-title">Season <span>Record</span></h2>
+    <div class="section-line"></div>
+
+    <div id="re-update-bar"></div>
+    <div class="re-error"></div>
+
+    <div class="record-summary">
+      <div class="record-block">
+        <div class="record-num record-w" id="total-wins">0</div>
+        <div class="record-label">Wins</div>
+      </div>
+      <div class="record-sep">—</div>
+      <div class="record-block">
+        <div class="record-num record-l" id="total-losses">0</div>
+        <div class="record-label">Losses</div>
+      </div>
+      <div class="record-sep">—</div>
+      <div class="record-block">
+        <div class="record-num record-t" id="total-ties">0</div>
+        <div class="record-label">Ties</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── AWP SUCCESS GAUGE ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">Autonomous Win Point</div>
+    <h2 class="section-title">AWP <span>Success Rate</span></h2>
+    <div class="section-line"></div>
+    <div class="skills-card">
+      <div class="awp-section">
+        <!-- Set data-pct="70" to 0–100 to reflect your actual AWP % -->
+        <svg class="awp-gauge-svg" viewBox="0 0 240 140">
+          <path class="awp-track" d="M 20 130 A 110 110 0 0 1 220 130" fill="none"/>
+          <path class="awp-fill" id="awp-fill" data-pct="70"
+                d="M 20 130 A 110 110 0 0 1 220 130" fill="none"/>
+          <text class="awp-val-text" x="120" y="108">0%</text>
+          <text class="awp-pct-text" x="120" y="128">AWP Rate</text>
+        </svg>
+        <div class="awp-sublabel">Autonomous Win Point — Override 2026–27</div>
+        <div class="awp-meta">
+          <span><strong id="awp-success">7</strong> successful</span>
+          <span><strong id="awp-total">10</strong> attempts</span>
+          <span>lab testing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MATCH HEATMAP ── -->
+  <div class="section" style="padding-top:0;">
+    <h2 class="section-title">Match <span>History</span></h2>
+    <div class="section-line"></div>
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem;">
+      Each square is one match. Hover for details. Update the <code>matches</code> array in script.js as the season progresses.
+    </p>
+    <div class="heatmap-wrap">
+      <div class="heatmap-head">Override 2026–27 · All Matches</div>
+      <div class="heatmap-grid" id="heatmap-grid"></div>
+      <div class="heatmap-legend">
+        <span><div class="hm-leg win"></div> Win</span>
+        <span><div class="hm-leg loss"></div> Loss</span>
+        <span><div class="hm-leg tie"></div> Tie</span>
+        <span><div class="hm-leg upcoming"></div> Upcoming</span>
+      </div>
+      <div id="hm-summary" style="margin-top:0.6rem;font-size:0.78rem;color:var(--text-muted);"></div>
+    </div>
+  </div>
+
+  <!-- ── SKILLS SCORES (PROGRESS RINGS) ── -->
+  <div class="section" style="padding-top:0;">
+    <h2 class="section-title">Skills <span>Scores</span></h2>
+    <div class="section-line"></div>
+
+    <div class="skills-card">
+      <!-- SVG gradient def (hidden) -->
+      <svg width="0" height="0" style="position:absolute;">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--red)" />
+            <stop offset="100%" stop-color="var(--silver)" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="rings-grid">
+
+        <!-- Autonomous ring -->
+        <div class="ring-wrap">
+          <div class="ring-container">
+            <svg class="ring-svg" viewBox="0 0 130 130">
+              <circle class="ring-bg" cx="65" cy="65" r="57"/>
+              <circle class="ring-fill ring-auto-stroke" id="ring-auto" cx="65" cy="65" r="57" data-pct="0"/>
+            </svg>
+            <div class="ring-center-text">
+              <span class="ring-center-val" id="rval-auto" data-target="0">0</span>
+              <span class="ring-center-unit">pts</span>
+            </div>
+          </div>
+          <div class="ring-label">🤖 Autonomous</div>
+        </div>
+
+        <!-- Driver ring -->
+        <div class="ring-wrap">
+          <div class="ring-container">
+            <svg class="ring-svg" viewBox="0 0 130 130">
+              <circle class="ring-bg" cx="65" cy="65" r="57"/>
+              <circle class="ring-fill ring-driver-stroke" id="ring-driver" cx="65" cy="65" r="57" data-pct="0"/>
+            </svg>
+            <div class="ring-center-text">
+              <span class="ring-center-val" id="rval-driver" data-target="0">0</span>
+              <span class="ring-center-unit">pts</span>
+            </div>
+          </div>
+          <div class="ring-label">🕹️ Driver</div>
+        </div>
+
+        <!-- Combined ring -->
+        <div class="ring-wrap">
+          <div class="ring-container">
+            <svg class="ring-svg" viewBox="0 0 130 130">
+              <circle class="ring-bg" cx="65" cy="65" r="57"/>
+              <circle class="ring-fill ring-combo-stroke" id="ring-combined" cx="65" cy="65" r="57" data-pct="0"/>
+            </svg>
+            <div class="ring-center-text">
+              <span class="ring-center-val" id="rval-combined" data-target="0">0</span>
+              <span class="ring-center-unit">pts</span>
+            </div>
+          </div>
+          <div class="ring-label">⚡ Combined</div>
+        </div>
+
+      </div>
+
+      <!-- Hidden legacy bar elements kept for compete-live.js compatibility -->
+      <div style="display:none;">
+        <span id="val-auto">0</span>
+        <span id="val-driver">0</span>
+        <span id="val-combined">0</span>
+        <div class="skills-bar-fill" id="bar-auto"      data-pct="0"></div>
+        <div class="skills-bar-fill" id="bar-driver"    data-pct="0"></div>
+        <div class="skills-bar-fill" id="bar-combined"  data-pct="0"></div>
+      </div>
+
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.5rem;text-align:center;">
+        Set <code>data-pct</code> on each ring in compete.html, or configure RE_TOKEN for live data.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── EVENT-BY-EVENT BREAKDOWN ── -->
+  <div class="section" style="padding-top:0;">
+    <h2 class="section-title">Event <span>History</span></h2>
+    <div class="section-line"></div>
+
+    <div class="match-table-wrap">
+      <table class="achievements-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Rank</th>
+            <th>Record</th>
+            <th>Awards</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="season-events-body">
+          <tr>
+            <td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem;">
+              Configure RE_TOKEN in re-config.js to load live season data.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── STATS AT A GLANCE ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">At a Glance</div>
+    <h2 class="section-title">Season <span>Stats</span></h2>
+    <div class="section-line"></div>
+
+    <div class="stat-row">
+      <div class="stat-block">
+        <div class="stat-num" data-target="0">0</div>
+        <div class="stat-label">Events Attended</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num" data-target="0">0</div>
+        <div class="stat-label">Matches Played</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num" data-target="0">0</div>
+        <div class="stat-label">Awards Won</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num" data-target="0">0</div>
+        <div class="stat-label">Skills Runs</div>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;">
+      Update the <code>data-target</code> values in compete.html as the season progresses.
+    </p>
+  </div>
+
+  <!-- ── SCORE CALCULATOR ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">Override 2026–27</div>
+    <h2 class="section-title">Score <span>Calculator</span></h2>
+    <div class="section-line"></div>
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem;">
+      Estimate your match score based on expected scoring actions.
+    </p>
+    <div class="calc-card">
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label class="calc-label">Alliance Pins in Goals</label>
+          <input class="calc-input" id="calc-ap" type="number" min="0" max="20" value="4" />
+          <span class="calc-hint">5 pts each</span>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Yellow Pins (Toggle active)</label>
+          <input class="calc-input" id="calc-yp" type="number" min="0" max="19" value="3" />
+          <span class="calc-hint">10 pts each</span>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Robots in Midfield</label>
+          <input class="calc-input" id="calc-mf" type="number" min="0" max="2" value="1" />
+          <span class="calc-hint">8 pts each</span>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Toggle Bonus (own toggle)</label>
+          <input class="calc-input" id="calc-tog" type="number" min="0" max="4" value="1" />
+          <span class="calc-hint">controlled toggles</span>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Autonomous Win Point</label>
+          <select class="calc-input" id="calc-awp">
+            <option value="1">Yes (+12 pts)</option>
+            <option value="0" selected>No</option>
+          </select>
+          <span class="calc-hint">auton bonus</span>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Driver Skills Score</label>
+          <input class="calc-input" id="calc-ds" type="number" min="0" max="200" value="0" />
+          <span class="calc-hint">for reference</span>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-total-label">Estimated Score</div>
+        <div class="calc-total" id="calc-total">—</div>
+        <div class="calc-breakdown" id="calc-bd"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="color-strip">
+    <div class="strip-chrome"></div><div class="strip-silver"></div><div class="strip-rs"></div>
+    <div class="strip-red"></div><div class="strip-red-dk"></div><div class="strip-blk"></div>
+  </div>
+  <footer>
+    <p>Team <span>3134G</span> · Gearshift · VEX V5RC · Override 2026–27</p>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+  <script src="re-config.js"></script>
+  <script src="compete-live.js"></script>
+</body>
+</html>

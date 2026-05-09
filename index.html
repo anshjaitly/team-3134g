@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gearshift — Team 3134G</title>
+  <meta name="description" content="Team 3134G Gearshift — VEX V5RC High School Robotics. Build. Code. Compete. Repeat." />
+  <meta property="og:title"       content="Gearshift — Team 3134G" />
+  <meta property="og:description" content="VEX V5RC High School Robotics. Build. Code. Compete. Repeat." />
+  <meta property="og:type"        content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+
+  <nav>
+    <a href="index.html" class="nav-logo">3134<span>G</span></a>
+    <button class="nav-toggle" onclick="this.closest('nav').classList.toggle('open')" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="compete.html">Compete</a></li>
+      <li><a href="notebook.html">Notebook</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="past-seasons.html">Past Seasons</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+      <div id="lang-selector"></div>
+    </div>
+  </nav>
+
+  <!-- Top color strip -->
+  <div class="color-strip">
+    <div class="strip-blk"></div><div class="strip-red-dk"></div><div class="strip-red"></div>
+    <div class="strip-rs"></div><div class="strip-silver"></div><div class="strip-chrome"></div>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Background gear SVGs -->
+    <svg class="hero-gear" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M43.3,5.2l-2.1,8.1c-2.3,0.6-4.5,1.5-6.5,2.7l-7.4-4.1L20.7,19l4.1,7.4c-1.2,2-2.1,4.2-2.7,6.5l-8.1,2.1v9.9l8.1,2.1
+        c0.6,2.3,1.5,4.5,2.7,6.5L20.7,61l6.6,6.6l7.4-4.1c2,1.2,4.2,2.1,6.5,2.7l2.1,8.1h9.9l2.1-8.1c2.3-0.6,4.5-1.5,6.5-2.7
+        l7.4,4.1L73.8,61l-4.1-7.4c1.2-2,2.1-4.2,2.7-6.5l8.1-2.1v-9.9l-8.1-2.1c-0.6-2.3-1.5-4.5-2.7-6.5l4.1-7.4L67.2,12l-7.4,4.1
+        c-2-1.2-4.2-2.1-6.5-2.7L51.2,5.2H43.3z M47.5,33c7.9,0,14.3,6.4,14.3,14.3S55.4,61.5,47.5,61.5S33.2,55.1,33.2,47.2
+        S39.6,33,47.5,33z"/>
+    </svg>
+    <svg class="hero-gear-sm" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M43.3,5.2l-2.1,8.1c-2.3,0.6-4.5,1.5-6.5,2.7l-7.4-4.1L20.7,19l4.1,7.4c-1.2,2-2.1,4.2-2.7,6.5l-8.1,2.1v9.9l8.1,2.1
+        c0.6,2.3,1.5,4.5,2.7,6.5L20.7,61l6.6,6.6l7.4-4.1c2,1.2,4.2,2.1,6.5,2.7l2.1,8.1h9.9l2.1-8.1c2.3-0.6,4.5-1.5,6.5-2.7
+        l7.4,4.1L73.8,61l-4.1-7.4c1.2-2,2.1-4.2,2.7-6.5l8.1-2.1v-9.9l-8.1-2.1c-0.6-2.3-1.5-4.5-2.7-6.5l4.1-7.4L67.2,12l-7.4,4.1
+        c-2-1.2-4.2-2.1-6.5-2.7L51.2,5.2H43.3z M47.5,33c7.9,0,14.3,6.4,14.3,14.3S55.4,61.5,47.5,61.5S33.2,55.1,33.2,47.2
+        S39.6,33,47.5,33z"/>
+    </svg>
+
+    <!-- Pulse rings emanating from behind gear center -->
+    <div class="hero-pulse-rings">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+    </div>
+
+    <div class="hero-tag">V5RC · High School · Override 2026–27</div>
+    <h1>
+      <span class="hero-num-row team-num">team · 3134</span>
+      <span class="team-letter">Gearshift</span>
+    </h1>
+    <p class="hero-tagline">Build. Code. Compete. Repeat.</p>
+    <p class="hero-sub">Engineered to Win.</p>
+
+    <div class="hero-pills">
+      <span class="hero-pill hero-pill-red">⚙️ Override 2026–27</span>
+      <span class="hero-pill">VEX V5RC</span>
+      <span class="hero-pill">High School</span>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="achievements.html" class="btn btn-red">Our Achievements</a>
+      <a href="about.html"        class="btn btn-outline">Meet the Team</a>
+    </div>
+
+    <!-- Countdown to next event -->
+    <div class="hero-countdown" id="hero-countdown">
+      <div class="countdown-event-name" id="cd-event-label">Next Competition</div>
+      <div class="countdown-blocks">
+        <div class="cd-block"><span class="cd-num" id="cd-days">--</span><span class="cd-unit">Days</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit">Hours</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit">Mins</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit">Secs</span></div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-mouse-dot"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── ACHIEVEMENT TICKER ── -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item"><span>⚙️</span> Team 3134G Gearshift</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-item"><span>🏆</span> Build. Code. Compete. Repeat.</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-item"><span>⚡</span> Override 2026–27</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-item"><span>🤖</span> VEX V5RC High School</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-item"><span>🔧</span> Engineered to Win</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-item"><span>⚙️</span> Team 3134G Gearshift</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-item"><span>🏆</span> Build. Code. Compete. Repeat.</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-item"><span>⚡</span> Override 2026–27</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-item"><span>🤖</span> VEX V5RC High School</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-item"><span>🔧</span> Engineered to Win</span>
+      <span class="ticker-sep">·</span>
+    </div>
+  </div>
+
+  <!-- ── LIVE EVENT PANEL (hidden unless 3134G is actively competing) ── -->
+  <div id="home-live" style="display:none;">
+    <div class="home-live-section">
+      <div class="live-header">
+        <div class="live-badge-wrap">
+          <span class="live-dot"></span>
+          <span class="live-label">LIVE</span>
+        </div>
+        <div class="live-event-info">
+          <div id="live-event-name" class="live-event-name">—</div>
+          <div id="live-event-meta" class="live-event-meta"></div>
+        </div>
+        <button onclick="window.homeLiveRefresh && window.homeLiveRefresh()" class="re-refresh-btn">Refresh ↺</button>
+      </div>
+      <div id="live-rank-strip" class="live-rank-strip" style="display:none;">
+        <div class="live-rank-item">Rank <strong id="live-rank">—</strong></div>
+        <div class="live-rank-sep">·</div>
+        <div class="live-rank-item">Record <strong id="live-record">—</strong></div>
+        <div class="live-rank-sep">·</div>
+        <div class="live-rank-item">WP <strong id="live-wp">—</strong></div>
+      </div>
+      <div class="live-skills-row">
+        <div class="live-skill-item"><div class="live-skill-label">Auto Skills</div><div id="live-skill-auto"   class="live-skill-score">—</div></div>
+        <div class="live-skill-item"><div class="live-skill-label">Driver Skills</div><div id="live-skill-driver" class="live-skill-score">—</div></div>
+        <div class="live-skill-item"><div class="live-skill-label">Combined</div><div id="live-skill-combined" class="live-skill-score">—</div></div>
+        <div class="live-skill-item"><div class="live-skill-label">Skills Runs</div><div id="live-skill-runs"   class="live-skill-score">—</div></div>
+      </div>
+      <div class="match-group-label" style="margin-top:1.25rem;">Match Schedule &amp; Results</div>
+      <div class="match-table-wrap">
+        <table class="achievements-table">
+          <thead><tr><th>Match</th><th>Our Alliance</th><th>Opponents</th><th>Score</th><th>AWP</th><th>Result</th></tr></thead>
+          <tbody id="live-matches-body">
+            <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="live-footer">
+        <span id="live-updated" style="color:var(--text-muted);font-size:0.78rem;"></span>
+        <a href="compete.html" class="live-link">Full season stats →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEASON HIGHLIGHTS ── -->
+  <div class="section">
+    <div class="section-label">Override 2026–27</div>
+    <h2 class="section-title">Season <span>Results</span></h2>
+    <div class="section-line"></div>
+    <div class="legacy-credit">
+      <span class="legacy-icon">📌</span>
+      <span>Results will appear here as the season progresses. Add your tournament placements to <code>achievements.html</code> after each event.</span>
+    </div>
+    <div class="achievement-row">
+      <div class="achievement-block">
+        <div class="achievement-block-badge">🏆 First Tournament</div>
+        <div class="achievement-block-rank">—</div>
+        <div class="achievement-block-name">Pending</div>
+        <div class="achievement-block-sub">Override 2026–27</div>
+      </div>
+      <div class="achievement-block">
+        <div class="achievement-block-badge">⚡ Skills</div>
+        <div class="achievement-block-rank">—</div>
+        <div class="achievement-block-name">Pending</div>
+        <div class="achievement-block-sub">Auto + Driver Combined</div>
+      </div>
+      <div class="achievement-block">
+        <div class="achievement-block-badge">📍 Base</div>
+        <div class="achievement-block-rank" style="font-size:1.4rem;padding:0.4rem 0;">TBD</div>
+        <div class="achievement-block-name">Your School · Your City</div>
+        <div class="achievement-block-sub">VEX V5RC</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TEAM STATS ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">By the Numbers</div>
+    <h2 class="section-title">Team <span>Stats</span></h2>
+    <div class="section-line"></div>
+    <div class="stats-grid">
+      <div class="stats-grid-item">
+        <div class="stats-grid-num" data-target="6">0</div>
+        <div class="stats-grid-label">Team Members</div>
+      </div>
+      <div class="stats-grid-item">
+        <div class="stats-grid-num" data-target="1">0</div>
+        <div class="stats-grid-label">Seasons Active</div>
+      </div>
+      <div class="stats-grid-item">
+        <div class="stats-grid-num" data-target="0">0</div>
+        <div class="stats-grid-label">Tournaments</div>
+      </div>
+      <div class="stats-grid-item">
+        <div class="stats-grid-num" data-target="0">0</div>
+        <div class="stats-grid-label">Wins</div>
+      </div>
+      <div class="stats-grid-item">
+        <div class="stats-grid-num" data-target="0">0</div>
+        <div class="stats-grid-label">Awards Won</div>
+      </div>
+      <div class="stats-grid-item">
+        <div class="stats-grid-num" data-target="0">0</div>
+        <div class="stats-grid-label">Best Skills Score</div>
+      </div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;">Update the <code>data-target</code> values in index.html as the season progresses.</p>
+  </div>
+
+  <!-- ── EXPLORE GEARSHIFT — BENTO GRID ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">Team 3134G</div>
+    <h2 class="section-title">Explore <span>Gearshift</span></h2>
+    <div class="section-line"></div>
+    <div class="bento-grid">
+
+      <a href="achievements.html" class="bento-cell bento-wide">
+        <div class="bento-num">01</div>
+        <div class="bento-icon">🏆</div>
+        <div class="bento-title">Achievements</div>
+        <div class="bento-desc">Every tournament, every rank, every award — from locals to States and beyond.</div>
+        <div class="bento-accent"></div>
+      </a>
+
+      <a href="robot.html" class="bento-cell bento-tall">
+        <div class="bento-num">03</div>
+        <div class="bento-icon">🤖</div>
+        <div class="bento-title">The Robot</div>
+        <div class="bento-desc">Drivetrain, intake, lift, autonomous — full specs, code snippets, and CAD.</div>
+        <div class="bento-accent"></div>
+      </a>
+
+      <a href="notebook.html" class="bento-cell">
+        <div class="bento-num">02</div>
+        <div class="bento-icon">📓</div>
+        <div class="bento-title">Engineering Notebook</div>
+        <div class="bento-desc">Design decisions, test data, and reflections.</div>
+        <div class="bento-accent"></div>
+      </a>
+
+      <a href="past-seasons.html" class="bento-cell">
+        <div class="bento-num">04</div>
+        <div class="bento-icon">📅</div>
+        <div class="bento-title">Past Seasons</div>
+        <div class="bento-desc">Where we've been and what we learned.</div>
+        <div class="bento-accent"></div>
+      </a>
+
+      <a href="about.html" class="bento-cell">
+        <div class="bento-num">05</div>
+        <div class="bento-icon">👥</div>
+        <div class="bento-title">Meet the Team</div>
+        <div class="bento-desc">The builders and programmers behind Gearshift.</div>
+        <div class="bento-accent"></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── OVERRIDE GAME OVERVIEW ── -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-label">VEX V5RC 2026–27</div>
+    <h2 class="section-title">The Game — <span>Override</span></h2>
+    <div class="section-line"></div>
+    <div class="game-facts-row">
+      <div class="game-fact"><span class="game-fact-num">5</span><span class="game-fact-label">pts per Alliance Pin in Goal</span></div>
+      <div class="game-fact"><span class="game-fact-num">10</span><span class="game-fact-label">pts per Yellow Pin (Toggle active)</span></div>
+      <div class="game-fact"><span class="game-fact-num">8</span><span class="game-fact-label">pts per Robot in Midfield</span></div>
+      <div class="game-fact"><span class="game-fact-num">12</span><span class="game-fact-label">pts Autonomous Bonus</span></div>
+    </div>
+
+    <!-- Interactive field diagram (JS-generated) -->
+    <div id="field-diagram" class="field-wrap"></div>
+
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/68NxYIAzbkY" title="VEX V5RC Override Game Reveal"
+        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="game-details-grid" style="margin-top:2.5rem;">
+      <div class="game-detail-card">
+        <h3>🎯 Game Objects</h3>
+        <ul class="game-list">
+          <li><strong>63 Pins</strong> — 20 red/yellow, 20 blue/yellow, 19 yellow/yellow</li>
+          <li><strong>56 Cups</strong> — 20 matchloads, 24 + 12 predetermined on field</li>
+          <li><strong>9 Goals</strong> — 4 alliance covered + 5 neutral (4 short, 1 tall)</li>
+          <li><strong>4 Toggles</strong> — one per quadrant, adjacent to alliance stations</li>
+          <li><strong>4 Loaders</strong> — 2 per alliance for matchload cups</li>
+        </ul>
+      </div>
+      <div class="game-detail-card">
+        <h3>🔢 Scoring Breakdown</h3>
+        <ul class="game-list">
+          <li><strong>5 pts</strong> — each alliance-colored pin scored in any goal</li>
+          <li><strong>10 pts</strong> — each yellow pin when your alliance owns the toggle</li>
+          <li><strong>0 pts</strong> — yellow pins revert if opponent flips the toggle</li>
+          <li><strong>8 pts</strong> — each robot fully in the midfield at match end</li>
+          <li><strong>12 pts</strong> — autonomous bonus for higher auton score</li>
+        </ul>
+      </div>
+      <div class="game-detail-card">
+        <h3>⚡ Autonomous Win Point</h3>
+        <ul class="game-list">
+          <li>Score at least <strong>2 pins</strong> (any color) in goals</li>
+          <li>Clear the <strong>loaders</strong> adjacent to your alliance station</li>
+          <li>Have at least one robot touching your <strong>alliance toggle</strong></li>
+          <li>All three conditions must be met</li>
+        </ul>
+      </div>
+      <div class="game-detail-card">
+        <h3>🤖 Robot Rules</h3>
+        <ul class="game-list">
+          <li>Only <strong>one cup and one pin</strong> possessed at a time</li>
+          <li><strong>24-inch vertical extension</strong> limit</li>
+          <li>No stacking limit — BOTS limit determines capacity</li>
+          <li><strong>55W chassis power limit</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom color strip (reversed) -->
+  <div class="color-strip">
+    <div class="strip-chrome"></div><div class="strip-silver"></div><div class="strip-rs"></div>
+    <div class="strip-red"></div><div class="strip-red-dk"></div><div class="strip-blk"></div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">3134<span>G</span></div>
+        <div class="footer-tagline">Build. Code. Compete. Repeat.</div>
+        <div class="footer-desc">VEX V5RC High School Robotics. Engineered to Win. Override 2026–27.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Pages</div>
+        <ul class="footer-links">
+          <li><a href="achievements.html">Achievements</a></li>
+          <li><a href="compete.html">Compete</a></li>
+          <li><a href="notebook.html">Notebook</a></li>
+          <li><a href="robot.html">Robot</a></li>
+          <li><a href="past-seasons.html">Past Seasons</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Links</div>
+        <ul class="footer-links">
+          <li><a href="https://www.robotevents.com/teams/V5RC/3134G" target="_blank" rel="noopener">RobotEvents</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="mailto:team3134g@example.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Team <span>3134G</span> · Gearshift · VEX V5RC · Override 2026–27</span>
+      <div class="footer-social">
+        <a href="https://www.robotevents.com/teams/V5RC/3134G" target="_blank" rel="noopener">RobotEvents →</a>
+        <a href="#">GitHub →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+  <script src="re-config.js"></script>
+  <script src="home-live.js"></script>
+</body>
+</html>

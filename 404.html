@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found · Gearshift 3134G</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="404" style="overflow:hidden;">
+
+  <nav>
+    <a href="index.html" class="nav-logo">3134<span>G</span></a>
+    <button class="nav-toggle" onclick="this.closest('nav').classList.toggle('open')" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="compete.html">Compete</a></li>
+      <li><a href="notebook.html">Notebook</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="past-seasons.html">Past Seasons</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+      <div id="lang-selector"></div>
+    </div>
+  </nav>
+
+  <div class="e404-hero">
+
+    <!-- Spinning gear background -->
+    <svg class="e404-gear" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M43.3,5.2l-2.1,8.1c-2.3,0.6-4.5,1.5-6.5,2.7l-7.4-4.1L20.7,19l4.1,7.4c-1.2,2-2.1,4.2-2.7,6.5l-8.1,2.1v9.9l8.1,2.1
+        c0.6,2.3,1.5,4.5,2.7,6.5L20.7,61l6.6,6.6l7.4-4.1c2,1.2,4.2,2.1,6.5,2.7l2.1,8.1h9.9l2.1-8.1c2.3-0.6,4.5-1.5,6.5-2.7
+        l7.4,4.1L73.8,61l-4.1-7.4c1.2-2,2.1-4.2,2.7-6.5l8.1-2.1v-9.9l-8.1-2.1c-0.6-2.3-1.5-4.5-2.7-6.5l4.1-7.4L67.2,12l-7.4,4.1
+        c-2-1.2-4.2-2.1-6.5-2.7L51.2,5.2H43.3z M47.5,33c7.9,0,14.3,6.4,14.3,14.3S55.4,61.5,47.5,61.5S33.2,55.1,33.2,47.2
+        S39.6,33,47.5,33z"/>
+    </svg>
+
+    <div class="e404-num">404</div>
+    <div class="e404-title">Gear not found.</div>
+    <p class="e404-sub">This page doesn't exist — maybe it got dropped in the pits. Let's get you back on the field.</p>
+
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;">
+      <a href="index.html" class="btn btn-red">Back to Home →</a>
+      <a href="robot.html" class="btn btn-outline">See the Robot</a>
+    </div>
+
+    <div style="margin-top:2rem;font-size:0.75rem;color:rgba(255,255,255,0.2);">
+      Team 3134G Gearshift · VEX V5RC · Override 2026–27
+    </div>
+  </div>
+
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
